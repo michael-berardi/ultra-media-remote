@@ -1,5 +1,14 @@
 # ultra-media-remote
 
+[![Latest release](https://img.shields.io/github/v/release/michael-berardi/ultra-media-remote?style=flat-square&label=release)](https://github.com/michael-berardi/ultra-media-remote/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![Rust](https://img.shields.io/badge/built_with-Rust_%2B_Swift-dea584?style=flat-square&logo=rust&logoColor=white)](Cargo.toml)
+[![macOS 14+](https://img.shields.io/badge/macOS-14%2B_Apple_silicon-555?style=flat-square)](#install)
+
+**Read macOS Now Playing metadata, artwork, and playback controls from safe Rust, behind one typed API.**
+
+[Install](#install) · [First snapshot](#first-snapshot) · [CLI](#cli) · [API and limits](#api-and-limits) · [Privacy](#privacy)
+
 Read macOS Now Playing metadata and control playback from Rust. For desktop
 apps that need track details, artwork, transport controls, or output volume
 without separate integrations for each player.
@@ -72,6 +81,8 @@ fn main() {
 From a checkout, `cargo run --example nowplaying` prints availability,
 metadata JSON when available, and transport capabilities. Optional fields
 remain absent when the player supplies no value.
+
+If `ultra-media-remote` saved you from wiring up private macOS media APIs by hand, starring the repo helps other Rust/macOS builders find it. Rough edges → [open an issue](https://github.com/michael-berardi/ultra-media-remote/issues).
 
 ## CLI
 
@@ -222,4 +233,6 @@ its permissive license is reproduced at
 
 ---
 
-Part of [Pareto Cybernetics](https://paretocybernetics.com/projects/ultra-media-remote/): free, private, open-source tools for working with AI agents.
+**Works well with** [Carapace](https://github.com/michael-berardi/carapace) (Rust core for SwiftUI/Tauri apps) · [Good Night](https://github.com/michael-berardi/goodnight) (macOS/Windows screen utility) · [UltraLink](https://github.com/michael-berardi/ultralink) (macOS menu bar app) · [All projects →](https://github.com/michael-berardi)
+
+Part of [Pareto Cybernetics](https://paretocybernetics.com/projects/ultra-media-remote/): free, private, open-source software.
