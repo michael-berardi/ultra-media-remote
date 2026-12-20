@@ -1,5 +1,7 @@
 # ultra-media-remote
 
+> **Built with [Clack v0.3.0](https://github.com/michael-berardi/clack)** — native single-binary compilation with zero `target/` bloat.
+
 [![Latest release](https://img.shields.io/github/v/release/michael-berardi/ultra-media-remote?style=flat-square&label=release)](https://github.com/michael-berardi/ultra-media-remote/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 [![Rust](https://img.shields.io/badge/built_with-Rust_%2B_Swift-dea584?style=flat-square&logo=rust&logoColor=white)](Cargo.toml)
