@@ -5,3 +5,4 @@
 /native/**/.build-cargo/
 /native/**/.swiftpm/
 .DS_Store
+.clack-out/
