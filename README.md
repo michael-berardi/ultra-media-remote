@@ -16,21 +16,29 @@ each player.
 
 ## Install
 
-macOS 14+ on Apple silicon. Download
-`ultra-media-remote-<version>-macos-arm64.tar.gz` and `SHA256SUMS` from the
-[latest release](https://github.com/michael-berardi/ultra-media-remote/releases/latest),
+macOS 14+ on Apple silicon:
+
+```sh
+curl -fsSL https://github.com/michael-berardi/ultra-media-remote/releases/latest/download/install.sh | sh
+```
+
+The installer checks the archive's SHA-256, puts the release in
+`~/.local/share/ultra-media-remote` and the command in `~/.local/bin`, without
+sudo. Run it again to update, which keeps your adapter; to remove, delete those two.
+
+By hand: download `ultra-media-remote-<version>-macos-arm64.tar.gz` and
+`SHA256SUMS` from the [latest release](https://github.com/michael-berardi/ultra-media-remote/releases/latest),
 then run this in the download folder:
 
 ```sh
-shasum -a 256 -c SHA256SUMS
+shasum -a 256 --ignore-missing -c SHA256SUMS
 tar -xzf ultra-media-remote-*-macos-arm64.tar.gz
 mkdir -p ~/.local/bin && mv ultra-media-remote ~/.local/bin/
 ultra-media-remote --version
 ```
 
 The archive holds one Developer ID signed binary (not notarized). Put
-`~/.local/bin` on your `PATH`. To update, repeat these steps with a newer
-release; to remove, delete the binary.
+`~/.local/bin` on your `PATH`.
 
 **The binary alone reports nothing playing.** Metadata and transport come from
 an adapter that you build and place beside it; see
@@ -94,7 +102,8 @@ Verification on macOS 26 found empty sessions with an ad-hoc signature.
 Signing does not guarantee compatibility with future OS versions.
 
 Put these two items in a `mediaremote` directory next to the
-`ultra-media-remote` binary:
+`ultra-media-remote` binary, which the installer keeps in
+`~/.local/share/ultra-media-remote/current/`:
 
 - `third_party/mediaremote-adapter/bin/mediaremote-adapter.pl`
 - `build/adapter/MediaRemoteAdapter.framework/`

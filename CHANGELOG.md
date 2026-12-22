@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.5] - 2026-12-21
+
+### Fixed
+
+- The install command in the README works again: the releases since 0.4.0 had no usable `install.sh`.
+  `scripts/build-release.sh` now installs from the finished release folder before it can be published.
+- The binary runs on macOS 14 and later (0.4.4 was built for macOS 27 only), is signed with a Developer ID,
+  and holds no path of the build machine.
+
 ## [0.3.0] - 2026-11-27
 
 ### Added
