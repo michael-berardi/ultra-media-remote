@@ -33,9 +33,8 @@ it. See [docs/updates.md](docs/updates.md).
 ## Local processing
 
 The crate reads Now Playing metadata and controls playback through local macOS
-APIs (MediaRemote and CoreAudio). If you stage the optional MediaRemoteAdapter,
-the crate runs it as a local Perl subprocess; a staged adapter is code you
-supply yourself. The optional `spectrum` feature reads system audio only after
+APIs (MediaRemote and CoreAudio). The program runs MediaRemoteAdapter, which
+the download includes, as a local Perl subprocess. The optional `spectrum` feature reads system audio only after
 your app has Screen Recording permission.
 
 ## Local files

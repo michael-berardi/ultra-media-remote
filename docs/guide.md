@@ -12,7 +12,7 @@ curl -fsSL https://github.com/michael-berardi/ultra-media-remote/releases/latest
 
 The installer checks the archive's SHA-256, puts the release in
 `~/.local/share/ultra-media-remote` and the command in `~/.local/bin`, without
-sudo. Run it again to update, which keeps your adapter; to remove, delete those two.
+sudo. Run it again to update; to remove, delete those two.
 
 By hand: download `ultra-media-remote-<version>-macos-arm64.tar.gz` and
 `SHA256SUMS` from the [latest release](https://github.com/michael-berardi/ultra-media-remote/releases/latest),
@@ -21,16 +21,13 @@ then run this in the download folder:
 ```sh
 shasum -a 256 --ignore-missing -c SHA256SUMS
 tar -xzf ultra-media-remote-*-macos-arm64.tar.gz
-mkdir -p ~/.local/bin && mv ultra-media-remote ~/.local/bin/
+mkdir -p ~/.local/bin && mv ultra-media-remote mediaremote ~/.local/bin/
 ultra-media-remote --version
 ```
 
-The archive holds one Developer ID signed binary (not notarized). Put
-`~/.local/bin` on your `PATH`.
-
-**The binary alone reports nothing playing.** Metadata and transport come from
-an adapter that you build and place beside it; see
-[Adapter setup](#adapter-setup). Without one, `now` prints `null`.
+The archive holds the program and the `mediaremote` folder, with the adapter
+that reads what is playing. Keep the two next to each other. Both are Developer
+ID signed (not notarized). Put `~/.local/bin` on your `PATH`.
 
 ### Build from source
 
@@ -65,6 +62,9 @@ ultra-media-remote --help
 and exit 1 when delivery failed; invalid arguments exit 2.
 
 ## Adapter setup
+
+The download includes the adapter, so you need this section only when you build from source.
+Without an adapter, `now` prints `null`.
 
 The vendored [MediaRemoteAdapter](../third_party/mediaremote-adapter) is launched
 through `/usr/bin/perl` for metadata **and transport**. Its system entitlement

@@ -111,13 +111,14 @@ swap_link() {
 
 own_shim() { [ -f "$1" ] && [ ! -L "$1" ] && grep -qF "$SHIM_MARKER" "$1" 2>/dev/null; }
 
-# carry_adapter <old-binary-folder>: copy the adapter and the optional Swift helper staged there into $STAGE.
+# carry_adapter <old-binary-folder>: copy the optional Swift helper staged there into $STAGE, and the adapter when the
+# release has none.
 carry_adapter() {
   for a in "$1/mediaremote" "$1/lib/mediaremote" "$1/../Resources/mediaremote"; do
+    [ ! -d "$STAGE/mediaremote" ] || break
     if [ -f "$a/mediaremote-adapter.pl" ] && [ -d "$a/MediaRemoteAdapter.framework" ]; then
       cp -R "$a" "$STAGE/mediaremote" || die "cannot copy the adapter from $a; nothing was changed"
       say "Kept the MediaRemote adapter from $a."
-      break
     fi
   done
   if [ -f "$1/ultra-media-remote.swift-bridge" ]; then
@@ -153,10 +154,12 @@ main() {
   PREV=$(readlink "$CURRENT" 2>/dev/null || true)
   mkdir "$STAGE"
   cp "$BIN" "$STAGE/ultra-media-remote" || die "cannot write to $HOME_DIR"
+  if [ -d "$TMP/x/mediaremote" ]; then cp -R "$TMP/x/mediaremote" "$STAGE/mediaremote" || die "cannot write to $HOME_DIR"; fi
   printf 'installer=%s\nversion=%s\n' "$ASSET" "$VERSION" > "$STAGE/$MARKER"
   if [ -d "$REL" ]; then
-    # Same version again: replace the binary with one rename; an adapter staged beside it stays.
+    # Same version again: replace the binary with one rename; an adapter already beside it stays.
     mv -f "$STAGE/ultra-media-remote" "$REL/ultra-media-remote" || die "cannot write $REL"
+    if [ -d "$STAGE/mediaremote" ] && [ ! -d "$REL/mediaremote" ]; then mv "$STAGE/mediaremote" "$REL/mediaremote" || die "cannot write $REL"; fi
   else
     # 0.3.0 kept the binary and its adapter in an app bundle; later releases are one binary.
     if [ -d "$PREV/ultra-media-remote.app/Contents/MacOS" ]; then carry_adapter "$PREV/ultra-media-remote.app/Contents/MacOS"

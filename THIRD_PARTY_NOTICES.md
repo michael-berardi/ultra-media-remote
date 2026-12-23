@@ -7,8 +7,8 @@ license texts are reproduced below.
 
 <https://github.com/ungive/mediaremote-adapter> — BSD 3-Clause License,
 Copyright (c) 2025, Jonas van den Berg and contributors. The release ships
-`lib/mediaremote/MediaRemoteAdapter.framework` and
-`lib/mediaremote/mediaremote-adapter.pl`; the Perl launcher invokes the
+`mediaremote/MediaRemoteAdapter.framework` and
+`mediaremote/mediaremote-adapter.pl`; the Perl launcher invokes the
 framework at runtime. Neither is linked into the Rust binary.
 
 ```text

@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.7] - 2026-12-22
+
+### Fixed
+
+- The download includes the MediaRemote adapter again, signed with a Developer ID, so `now` and `watch` report what is
+  playing right after the install. Since 0.4.0 you had to build it yourself.
+- Copies of 0.3.0 can update again: this release has the file they ask for.
+
 ## [0.4.6] - 2026-12-22
 
 ### Changed

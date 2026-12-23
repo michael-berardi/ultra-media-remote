@@ -14,7 +14,7 @@ You need macOS 14 or newer on Apple silicon.
 curl -fsSL https://github.com/michael-berardi/ultra-media-remote/releases/latest/download/install.sh | sh
 ```
 
-**One more step.** Apple does not offer a public way to read what is playing. This tool uses a small adapter that you build once from the source code, with CMake and Xcode. Until you add it, the tool reports that nothing is playing. [Add the adapter](docs/guide.md#adapter-setup)
+Run the same line again to update.
 
 ## First use
 
@@ -29,8 +29,7 @@ The last command keeps running and prints a line when something changes, includi
 
 ## Good to know
 
-- On macOS 15.4 and newer, the adapter must be signed with an Apple Developer ID to see full track details.
-- It relies on a private part of macOS, so an update from Apple can break it. It cannot be used in Mac App Store apps.
+- Apple has no public way to read what is playing. The tool relies on a private part of macOS, so an update from Apple can break it. It cannot be used in Mac App Store apps.
 - Volume control does not work in this version. [Why](docs/guide.md#volume-and-the-direct-path)
 
 ## Privacy
