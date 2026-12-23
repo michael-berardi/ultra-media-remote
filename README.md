@@ -1,10 +1,10 @@
 # ultra-media-remote
 
-See what is playing on your Mac and control it from the command line, in any app that shares it with macOS.
+See what is playing on your Mac and control it from the command line, in any app that tells macOS what it is playing.
 
 [Website](https://paretocybernetics.com/projects/ultra-media-remote/) · [Guide](docs/guide.md) · [Releases](https://github.com/michael-berardi/ultra-media-remote/releases) · [Changelog](CHANGELOG.md)
 
-It gives you the title, artist, artwork and position, and lets you play, pause and skip. The answers are JSON, so scripts, agents and other apps can read them.
+macOS has no official way to ask what any app is playing, which makes a music widget, a status bar or a shortcut hard to build. This tool gives you the title, artist, artwork and position, and lets you play, pause and skip. The answers are JSON, so scripts, agents and other apps can read them.
 
 ## Install
 
