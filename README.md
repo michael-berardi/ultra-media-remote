@@ -2,7 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/michael-berardi/ultra-media-remote?style=flat-square&label=release)](https://github.com/michael-berardi/ultra-media-remote/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
-[![Built with Clack](https://img.shields.io/badge/built%20with-Clack%200.4.0-111111?style=flat-square)](https://github.com/michael-berardi/clack)
+[![Built with Clack](https://img.shields.io/badge/built%20with-Clack%200.5.3-111111?style=flat-square)](https://github.com/michael-berardi/clack)
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B_Apple_silicon-555?style=flat-square)](#install)
 
 **Read macOS Now Playing metadata and artwork, and control playback, from one small command-line tool.**
@@ -46,7 +46,7 @@ an adapter that you build and place beside it; see
 
 ### Build from source
 
-Needs [Clack 0.4.0](https://github.com/michael-berardi/clack) and the Xcode
+Needs [Clack 0.5.3](https://github.com/michael-berardi/clack) and the Xcode
 Command Line Tools. From a checkout:
 
 ```sh
@@ -176,10 +176,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 The CLI is written in [Clack](https://github.com/michael-berardi/clack), a small
 systems language that compiles straight to a native binary. It replaced an
-earlier Rust build of the same commands. Measured with Clack 0.4.0 on an Apple
-silicon Mac (single runs, so treat them as indicative):
+earlier Rust build of the same commands. Measured with Clack 0.5.3 on an Apple
+silicon Mac that was also doing other work (medians of 5):
 
-- **One small binary.** The release build is 126 KiB, small enough to bundle
+- **One small binary.** The release build is 143 KiB, small enough to bundle
   inside another app next to its adapter.
 - **Fast builds.** A clean release build takes about 0.7 s with the cache off
   (`clack build --release --no-cache`), a rebuild after an edit about 0.3 s.
