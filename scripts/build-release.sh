@@ -50,7 +50,7 @@ cp third_party/mediaremote-adapter/bin/mediaremote-adapter.pl "$WORK/stage/media
 sign "$WORK/stage/mediaremote/MediaRemoteAdapter.framework"
 if strings -a "$WORK/stage/mediaremote/MediaRemoteAdapter.framework/MediaRemoteAdapter" | grep -qF "$HOME"; then die "the adapter contains the path $HOME"; fi
 cp LICENSE THIRD_PARTY_NOTICES.md "$WORK/stage/"
-COPYFILE_DISABLE=1 tar -czf "$OUT/$ARCHIVE" -C "$WORK/stage" "$NAME" mediaremote LICENSE THIRD_PARTY_NOTICES.md
+COPYFILE_DISABLE=1 tar --no-xattrs -czf "$OUT/$ARCHIVE" -C "$WORK/stage" "$NAME" mediaremote LICENSE THIRD_PARTY_NOTICES.md
 
 # `ultra-media-remote update` of 0.3.0 asks for this name and wants the program inside a signed app bundle.
 APP="$WORK/app/$NAME.app"
@@ -73,7 +73,7 @@ sign "$APP"
 [ "${ALLOW_UNSIGNED:-}" = 1 ] || codesign --verify --strict --deep "$APP"
 cp LICENSE THIRD_PARTY_NOTICES.md "$WORK/app/"
 printf '%s\n' "$VERSION" > "$WORK/app/VERSION"
-COPYFILE_DISABLE=1 tar -czf "$OUT/$NAME-macos-arm64.tar.gz" -C "$WORK/app" "$NAME.app" VERSION LICENSE THIRD_PARTY_NOTICES.md
+COPYFILE_DISABLE=1 tar --no-xattrs -czf "$OUT/$NAME-macos-arm64.tar.gz" -C "$WORK/app" "$NAME.app" VERSION LICENSE THIRD_PARTY_NOTICES.md
 
 cp scripts/install.sh "$OUT/install.sh"
 ( cd "$OUT" && shasum -a 256 *.tar.gz install.sh > SHA256SUMS )
