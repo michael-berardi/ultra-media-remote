@@ -1,6 +1,8 @@
 <!-- update-contract: v1 -->
 # Updates
 
+> **The current native program has no update command, and it does not look for new versions by itself.** To update ultra-media-remote, run the [install command](../README.md#install) again. What this page says about the program itself applies to earlier versions, before it was rewritten in Clack. The library crate also belongs to those versions.
+
 The `ultra-media-remote` CLI tells you when a newer release exists and updates
 itself with one command. Automatic installs stay off until you turn them on.
 

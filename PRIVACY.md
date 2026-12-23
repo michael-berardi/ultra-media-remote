@@ -1,5 +1,7 @@
 # Privacy
 
+> **The current native program makes no network requests.** What this page says about its update command and daily check applies to earlier versions, before it was rewritten in Clack. The library crate also belongs to those versions.
+
 ultra-media-remote has no telemetry, analytics, crash reporting, remote
 configuration or install ID. Track metadata and audio levels stay on your Mac.
 
