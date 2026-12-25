@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.9] - 2026-12-25
+
+### Changed
+
+- Rebuilt on Clack 0.9.0. The commands work as before.
+
 ## [0.4.8] - 2026-12-23
 
 ### Changed

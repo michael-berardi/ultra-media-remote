@@ -19,14 +19,17 @@ Bug reports, focused fixes and documentation improvements are welcome.
 5. Run the checks below and make sure they pass.
 
 ```sh
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
-(cd native/UltraMediaRemote && swift test -Xswiftc -DUMR_SPECTRUM)
+clack test .
+clack verify .
+clack build --release
+ULTRA_MEDIA_REMOTE_REFERENCE=/path/to/released/ultra-media-remote tests/clack_parity.sh
 ```
 
-The crate targets macOS only. Keep the public Rust API safe: new FFI calls
-belong behind the `umr_*` C ABI with their ownership rules documented.
+`ULTRA_MEDIA_REMOTE_REFERENCE` is the program of the last release: unpack it from
+the latest release archive. The script compares it with this checkout, needs
+Python 3, and never controls a real player.
+
+The tool targets macOS only.
 
 ## Releases
 

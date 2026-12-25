@@ -1,6 +1,6 @@
-// UltraMediaRemote 0.3 CLI. The optional SwiftPM sidecar is built by
-// tests/clack_parity.sh --bridge-only /path/to/ultra-media-remote-clack.
-// Neither an adapter nor the sidecar is required to build, test or run.
+// UltraMediaRemote CLI. An optional `<program>.swift-bridge` helper beside the
+// program is used when present; its source is not part of this repository.
+// Neither an adapter nor the helper is required to build, test or run.
 #[axiom]
 extern "C" {
     fn usleep(microseconds: u32) -> i32;
@@ -64,6 +64,27 @@ fn quote(text: &str) -> String {
     out
 }
 
+// Clack reads "nan", "inf" and out-of-range numbers and prints numbers without an exponent, as Rust does.
+// A position or a volume is a finite number, and JSON gets the short form.
+fn finite_f64(text: &str) -> Result<f64,String> {
+    let parsed = text.parse_f64();
+    if parsed.is_ok() {
+        let n = parsed.unwrap();
+        if n - n == 0.0 { return Ok(n); }
+    }
+    Err("not a finite number".to_string())
+}
+
+fn decimal(n: f64) -> String {
+    if n == 0.0 { return "0".to_string(); }
+    if n >= 1e21 || n <= -1e21 { return format!("{:e}", n).replace("e", "e+"); }
+    if n < 0.000001 && n > -0.000001 { return format!("{:e}", n); }
+    format!("{}", n)
+}
+
+/// Without the spaces around it. Spaces beyond ASCII are part of a title.
+fn trimmed(text: &str) -> String { text.trim_ascii().to_string() }
+
 fn valid_id(s: &str) -> bool {
     if s.len() != 11 { return false; }
     for i in 0..s.len() {
@@ -75,7 +96,7 @@ fn valid_id(s: &str) -> bool {
 
 fn video_id(raw: &str) -> String {
     if valid_id(raw) { return raw.to_string(); }
-    let parts = raw.trim().split("://");
+    let parts = trimmed(raw).split("://");
     if parts.len() != 2 { return String::new(); }
     let scheme = parts[0].to_lowercase();
     if scheme != "http" && scheme != "https" { return String::new(); }
@@ -126,7 +147,7 @@ fn string_field(obj: &Json, key: &str, adapter: bool, trim: bool) -> String {
         let value = opt.unwrap();
         if value.is_str() {
             if adapter {
-                let s = value.as_str().trim();
+                let s = trimmed(value.as_str());
                 if s == "" { return "null".to_string(); }
                 if trim { return quote(s.as_str()); }
             }
@@ -167,9 +188,9 @@ fn number(obj: &Json, key: &str, fallback: f64) -> f64 {
 }
 
 fn artwork(obj: &Json) -> String {
-    let mime = raw_string(obj, "artworkMimeType").trim();
+    let mime = trimmed(raw_string(obj, "artworkMimeType").as_str());
     if !mime.starts_with("image/") { return "null".to_string(); }
-    let data = raw_string(obj, "artworkData").trim();
+    let data = trimmed(raw_string(obj, "artworkData").as_str());
     if data.len() == 0 || data.len() > 1048576 { return "null".to_string(); }
     let url = format!("data:{};base64,{}", mime, data);
     quote(url.as_str())
@@ -215,8 +236,8 @@ fn now_json(payload: &str, adapter: bool) -> String {
     let dislike = boolean(&obj, if adapter { "supportsIsBanned" } else { "supports_dislike" }, "false");
     let mut out = format!("{{\"title\":{},\"artist\":{},\"album\":{},\"app_name\":{},\"bundle_id\":{}", title, artist, album, app, bundle);
     out.push_str(format!(",\"unique_identifier\":{},\"content_item_identifier\":{},\"media_type\":{},\"youtube_video_id\":{},\"is_music_app\":{},\"pid\":{}", uid, cid, media, video, music, pid));
-    if elapsed >= 0.0 { out.push_str(format!(",\"elapsed_seconds\":{}", elapsed)); }
-    if duration >= 0.0 { out.push_str(format!(",\"duration_seconds\":{}", duration)); }
+    if elapsed >= 0.0 { out.push_str(format!(",\"elapsed_seconds\":{}", decimal(elapsed))); }
+    if duration >= 0.0 { out.push_str(format!(",\"duration_seconds\":{}", decimal(duration))); }
     out.push_str(format!(",\"is_playing\":{},\"artwork_data_url\":{},\"is_liked\":{},\"is_disliked\":{},\"supports_like\":{},\"supports_dislike\":{}}}", playing, art, liked, disliked, like, dislike));
     out
 }
@@ -259,7 +280,7 @@ fn native(bridge: &str, action: &str, value: &str) -> String {
     args.push(action.to_string());
     args.push(value.to_string());
     let result = std::process::run(bridge, args);
-    if result.status == 0 { return result.stdout.trim(); }
+    if result.status == 0 { return trimmed(result.stdout.as_str()); }
     String::new()
 }
 
@@ -305,12 +326,12 @@ fn caps(dir: &str, bridge: &str) -> String {
 
 fn volume(bridge: &str) -> String {
     let raw = native(bridge, "volume", "");
-    let parsed = raw.parse_f64();
+    let parsed = finite_f64(raw.as_str());
     if parsed.is_err() { return "null".to_string(); }
     let n = parsed.unwrap();
     if n <= 0.0 { return "0.0".to_string(); }
     if n >= 1.0 { return "1.0".to_string(); }
-    format!("{}", n)
+    decimal(n)
 }
 
 fn snapshot(item: &str, commands: &str, scalar: &str) -> String {
@@ -345,7 +366,7 @@ fn invalid_number(command: &str, text: &str) -> String {
     let mut finite = s == "nan" || s == "inf" || s == "infinity";
     // Clack rejects out-of-range exponents during parsing, as well as NaN.
     let parts = s.split("e");
-    if parts.len() == 2 && parts[0].parse_f64().is_ok() && parts[1].parse_i64().is_ok() {
+    if parts.len() == 2 && finite_f64(parts[0].as_str()).is_ok() && parts[1].parse_i64().is_ok() {
         finite = true;
     }
     if finite { return format!("'{}' needs a finite number, got '{}'", command, text); }
@@ -360,7 +381,7 @@ fn dispatch(argv: &Vec<String>) -> i32 {
     if args.len() == 0 { return usage("missing command"); }
     let command = args[0].clone();
     if args.len() == 1 && (command == "--version" || command == "-V") {
-        println!("ultra-media-remote 0.4.8");
+        println!("ultra-media-remote 0.4.9");
         return 0;
     }
     if args.len() == 1 && (command == "help" || command == "--help" || command == "-h") {
@@ -382,10 +403,10 @@ fn dispatch(argv: &Vec<String>) -> i32 {
     let bridge = if exe == "" { String::new() } else { format!("{}.swift-bridge", exe) };
     let dir = adapter_dir(exe.as_str());
     if args.len() == 2 {
-        let parsed = args[1].parse_f64();
+        let parsed = finite_f64(args[1].as_str());
         if parsed.is_err() { return usage(invalid_number(command.as_str(), args[1].as_str()).as_str()); }
         let n = parsed.unwrap();
-        let value = format!("{}", n);
+        let value = decimal(n);
         if command == "volume" {
             if n < 0.0 || n > 1.0 { return usage(format!("'volume' must be between 0 and 1, got {}", args[1]).as_str()); }
             let sent = native(bridge.as_str(), "set-volume", value.as_str()) == "sent";

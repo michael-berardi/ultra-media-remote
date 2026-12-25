@@ -27,8 +27,7 @@ app's behavior, not this crate's.
 `ultra-media-remote update`, and automatic installs if you turn them on,
 download the release archive and `SHA256SUMS` from the GitHub release with the
 same fixed User-Agent. The one-line installer downloads the same files when you
-run it. `cargo add --git` fetches source from GitHub because you choose to run
-it. See [docs/updates.md](docs/updates.md).
+run it. See [docs/updates.md](docs/updates.md).
 
 ## Local processing
 
@@ -43,9 +42,8 @@ your app has Screen Recording permission.
   credentials. Metadata and audio levels stay in memory; adapter results are
   cached in memory for two seconds. The examples print metadata to your
   terminal when you run them.
-- Building from source creates `target/` and
-  `native/UltraMediaRemote/.build-cargo/` in the checkout. To remove them:
-  `rm -rf target native/UltraMediaRemote/.build-cargo`.
+- Building from source creates `.clack-out/` in the checkout, and Clack keeps its own cache
+  (`clack cache gc` empties it).
 - The installer copy lives in `~/.local/share/ultra-media-remote/` (0700 when
   the installer creates it): the release in use and at most one earlier
   release for `update --rollback`, plus the shim

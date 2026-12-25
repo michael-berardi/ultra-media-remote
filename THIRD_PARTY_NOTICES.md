@@ -9,7 +9,7 @@ license texts are reproduced below.
 Copyright (c) 2025, Jonas van den Berg and contributors. The release ships
 `mediaremote/MediaRemoteAdapter.framework` and
 `mediaremote/mediaremote-adapter.pl`; the Perl launcher invokes the
-framework at runtime. Neither is linked into the Rust binary.
+framework at runtime. Neither is linked into the program.
 
 ```text
 BSD 3-Clause License
