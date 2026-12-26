@@ -381,7 +381,7 @@ fn dispatch(argv: &Vec<String>) -> i32 {
     if args.len() == 0 { return usage("missing command"); }
     let command = args[0].clone();
     if args.len() == 1 && (command == "--version" || command == "-V") {
-        println!("ultra-media-remote 0.4.9");
+        println!("ultra-media-remote 0.4.10");
         return 0;
     }
     if args.len() == 1 && (command == "help" || command == "--help" || command == "-h") {
