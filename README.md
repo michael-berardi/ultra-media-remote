@@ -1,10 +1,19 @@
 # ultra-media-remote
 
-See what is playing on your Mac and control it from the command line, in any app that tells macOS what it is playing.
+One command for whatever’s playing on your Mac. Control playback, get track details and stream changes as JSON.
+
+**Any app that reports to macOS Now Playing, in one download of about 150 KB.**
 
 [Website](https://paretocybernetics.com/projects/ultra-media-remote/) · [Guide](docs/guide.md) · [Releases](https://github.com/michael-berardi/ultra-media-remote/releases) · [Changelog](CHANGELOG.md)
 
-macOS has no official way to ask what any app is playing, which makes a music widget, a status bar or a shortcut hard to build. This tool gives you the title, artist, artwork and position, and lets you play, pause and skip. The answers are JSON, so scripts, agents and other apps can read them.
+## Why ultra-media-remote
+
+macOS has no public way to ask what another app is playing, which stalls music widgets, status bars and shortcuts. This tool answers it.
+
+- **One interface for players.** Title, artist, artwork and position, without a separate integration for each app.
+- **Built for pipes.** Every command prints JSON on stdout and diagnostics on stderr.
+- **Events, not polling code.** Watch mode prints a line each time Now Playing changes.
+- **Adapter included.** The signed MediaRemoteAdapter ships in the download, so there is nothing extra to set up.
 
 ## Install
 
@@ -25,17 +34,26 @@ ultra-media-remote next
 ultra-media-remote watch
 ```
 
-The last command keeps running and prints a line when something changes, including the position. [All commands](docs/guide.md#cli)
+The first command prints the current track as JSON, or null when nothing is playing. The last one keeps running and reports changes.
 
-## Good to know
+## What you can do
 
-- Apple has no public way to read what is playing. The tool relies on a private part of macOS, so an update from Apple can break it. It cannot be used in Mac App Store apps.
-- Volume control does not work in this version. [Why](docs/guide.md#volume-and-the-direct-path)
+- Play, pause, skip or seek from a shell script or a keyboard shortcut.
+- Feed a status bar or desktop widget with the current track.
+- Let a coding agent check and control playback.
+- Ask what transport controls the current player supports.
+
+[All commands](docs/guide.md#cli)
+
+## Compatibility and limitations
+
+The tool relies on a private part of macOS, so an Apple update can break it, and it cannot be used in Mac App Store apps. The binaries are Developer ID signed but not notarized. Volume control does not work in this version; [here is why](docs/guide.md#volume-and-the-direct-path).
 
 ## Privacy
 
 - No telemetry. What you listen to stays on your Mac.
-- The tool makes no network requests and saves nothing to disk.
+- The tool makes no network requests and saves nothing to disk while it runs.
+- The installer downloads the release from GitHub when you run it.
 - [PRIVACY.md](PRIVACY.md) has the details.
 
 ## License
