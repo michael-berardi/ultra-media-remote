@@ -31,7 +31,7 @@ ID signed (not notarized). Put `~/.local/bin` on your `PATH`.
 
 ### Build from source
 
-Needs [Clack 0.10.11](https://github.com/michael-berardi/clack) and the Xcode
+Needs [Clack 0.10.12](https://github.com/michael-berardi/clack) and the Xcode
 Command Line Tools. From a checkout:
 
 ```sh
